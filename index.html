@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Matemática do Dinheiro no Futuro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --green: #22c55e;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .section {
+            scroll-margin-top: 80px;
+        }
+
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: #22c55e;
+            transform: translateX(8px);
+        }
+
+        .money-bg {
+            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+        }
+
+        .card {
+            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .hamburger {
+            cursor: pointer;
+        }
+
+        #growthChart {
+            max-height: 380px;
+            width: 100% !important;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+    <!-- HEADER FIXO -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-zinc-950 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo + Título -->
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-emerald-500 rounded-2xl flex items-center justify-center text-3xl">💰</div>
+                <div>
+                    <h1 class="title-font text-3xl font-semibold tracking-tighter text-emerald-400">Matemática do Dinheiro</h1>
+                    <p class="text-xs text-zinc-500 -mt-1">no Futuro</p>
+                </div>
+            </div>
+
+            <!-- Créditos visíveis em desktop -->
+            <div class="hidden md:flex flex-col items-end text-right text-sm">
+                <p class="text-emerald-400 font-medium">Trabalho escolar</p>
+                <p class="text-zinc-400 text-xs">Luan Hoffman • Victor Antony • Kauã Paim</p>
+                <p class="text-zinc-500 text-xs">Turma 103 • Escola Assis Mariani</p>
+            </div>
+
+            <!-- Hamburger -->
+            <button id="hamburger" class="hamburger md:hidden w-11 h-11 flex items-center justify-center rounded-2xl border border-zinc-700 hover:border-emerald-500 transition-colors">
+                <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- MENU MOBILE -->
+    <div id="mobile-menu" class="fixed inset-0 bg-zinc-950 z-50 hidden flex-col pt-20 px-6">
+        <div class="flex flex-col gap-y-2 text-xl font-medium">
+            <a href="#introducao" onclick="closeMenu()" class="py-4 border-b border-zinc-800 nav-link">Introdução</a>
+            <a href="#historia" onclick="closeMenu()" class="py-4 border-b border-zinc-800 nav-link">História do Dinheiro</a>
+            <a href="#matematica" onclick="closeMenu()" class="py-4 border-b border-zinc-800 nav-link">Matemática do Dinheiro</a>
+            <a href="#entrevistas" onclick="closeMenu()" class="py-4 border-b border-zinc-800 nav-link">Entrevistas</a>
+            <a href="#simulador" onclick="closeMenu()" class="py-4 border-b border-zinc-800 nav-link">Simulador</a>
+            <a href="#calculadora" onclick="closeMenu()" class="py-4 border-b border-zinc-800 nav-link">Calculadora</a>
+            <a href="#futuro" onclick="closeMenu()" class="py-4 border-b border-zinc-800 nav-link">Dinheiro no Futuro</a>
+            <a href="#curiosidades" onclick="closeMenu()" class="py-4 border-b border-zinc-800 nav-link">Curiosidades</a>
+            <a href="#fontes" onclick="closeMenu()" class="py-4 border-b border-zinc-800 nav-link">Fontes</a>
+        </div>
+        
+        <div class="mt-auto pb-12">
+            <div onclick="closeMenu()" class="text-center text-emerald-400 text-sm flex items-center justify-center gap-x-2">
+                <span>Fechar menu</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6h12v12" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO / INTRODUÇÃO -->
+    <section id="introducao" class="min-h-screen flex items-center money-bg pt-20">
+        <div class="max-w-5xl mx-auto px-6 py-20 text-center">
+            <div class="inline-flex items-center gap-x-3 bg-zinc-900 border border-emerald-900 rounded-3xl px-6 py-2 mb-8">
+                <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+                <span class="uppercase tracking-[3px] text-xs font-medium text-emerald-400">Trabalho de Matemática • Turma 103</span>
+            </div>
+            
+            <h1 class="title-font text-6xl md:text-7xl font-bold leading-none mb-6">
+                A Matemática<br>do <span class="text-emerald-400">Dinheiro</span><br>no Futuro
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-xl text-zinc-400 mb-12">
+                Feito com carinho por <span class="text-white font-medium">Luan Hoffman, Victor Antony e Kauã Paim</span><br>
+                Turma 103 • Escola Assis Mariani
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#simulador" 
+                   class="inline-flex items-center justify-center bg-emerald-500 hover:bg-emerald-600 transition-colors text-black font-semibold text-lg px-10 py-6 rounded-3xl">
+                    Quero ver meu dinheiro crescer!
+                </a>
+                <a href="#historia" 
+                   class="inline-flex items-center justify-center border-2 border-white/70 hover:border-white transition-colors font-medium text-lg px-10 py-6 rounded-3xl">
+                    Começar do zero
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTÓRIA DO DINHEIRO -->
+    <section id="historia" class="section py-24 bg-zinc-900">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="px-5 py-2 bg-emerald-900/30 text-emerald-400 text-sm rounded-3xl">Capítulo 1</span>
+                <h2 class="title-font text-5xl font-semibold mt-4">Como o dinheiro surgiu?</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 shrink-0 bg-amber-500 text-black rounded-2xl flex items-center justify-center text-4xl">🔄</div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">Escambo</h3>
+                            <p class="text-zinc-400 leading-relaxed">Há milhares de anos, as pessoas trocavam coisas direto: uma galinha por um saco de arroz. Era complicado porque nem sempre alguém queria exatamente o que você tinha.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 shrink-0 bg-yellow-500 text-black rounded-2xl flex items-center justify-center text-4xl">🪙</div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">Moedas de metal</h3>
+                            <p class="text-zinc-400 leading-relaxed">Por volta de 600 a.C., na Lídia (atual Turquia), surgiram as primeiras moedas de ouro e prata. Fácil de carregar e todo mundo aceitava!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 shrink-0 bg-green-500 text-black rounded-2xl flex items-center justify-center text-4xl">📜</div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">Notas de papel</h3>
+                            <p class="text-zinc-400 leading-relaxed">Os chineses inventaram o papel-moeda no século VII. Bem mais leve que carregar sacos de moedas pesadas!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 shrink-0 bg-blue-500 text-black rounded-2xl flex items-center justify-center text-4xl">📱</div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">Dinheiro digital</h3>
+                            <p class="text-zinc-400 leading-relaxed">Hoje usamos Pix, cartão e apps. O dinheiro nem precisa mais ser físico. É só um número no celular!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATEMÁTICA DO DINHEIRO -->
+    <section id="matematica" class="section py-24 bg-zinc-950">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center mb-16">
+                <span class="px-5 py-2 bg-emerald-900/30 text-emerald-400 text-sm rounded-3xl">Capítulo 2</span>
+                <h2 class="title-font text-5xl font-semibold mt-4 mb-4">A matemática que faz o dinheiro trabalhar pra você</h2>
+                <p class="text-zinc-400 text-lg">Tudo explicado como se a gente estivesse conversando na sala de aula</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-900 rounded-3xl p-8 card">
+                    <div class="text-6xl mb-6">📉</div>
+                    <h3 class="text-3xl font-semibold mb-4">Porcentagem</h3>
+                    <p class="text-zinc-400 mb-6">É tipo uma fatia da pizza. 10% de R$ 100 é R$ 10.</p>
+                    <div class="bg-black/50 rounded-2xl p-6 text-sm">
+                        <strong>Exemplo do dia a dia:</strong><br>
+                        Uma blusa de R$ 120 com 25% de desconto = você economiza R$ 30 e paga só R$ 90.
+                    </div>
+                </div>
+
+                <div class="bg-zinc-900 rounded-3xl p-8 card">
+                    <div class="text-6xl mb-6">📏</div>
+                    <h3 class="text-3xl font-semibold mb-4">Juros Simples</h3>
+                    <p class="text-zinc-400 mb-6">Todo mês você ganha a mesma quantia. Sem mágica.</p>
+                    <div class="bg-black/50 rounded-2xl p-6 text-sm">
+                        <strong>Exemplo:</strong><br>
+                        Você guarda R$ 1.000 e ganha 1% ao mês. Todo mês você recebe R$ 10 fixo.
+                    </div>
+                </div>
+
+                <div class="bg-emerald-900/30 border border-emerald-500 rounded-3xl p-8 card relative">
+                    <div class="absolute -top-3 right-6 bg-emerald-500 text-black text-xs font-bold px-5 py-1 rounded-3xl">O mais poderoso!</div>
+                    <div class="text-6xl mb-6">🚀</div>
+                    <h3 class="text-3xl font-semibold mb-4">Juros Compostos</h3>
+                    <p class="text-zinc-300 mb-6">Aqui o dinheiro começa a trabalhar sozinho. Juros sobre juros!</p>
+                    <div class="bg-black/70 rounded-2xl p-6 text-sm">
+                        <strong>Exemplo real:</strong><br>
+                        R$ 100 investidos a 1% ao mês. Depois de 12 meses você tem mais de R$ 112,60 (não R$ 112).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENTREVISTAS -->
+    <section id="entrevistas" class="section py-24 bg-zinc-900">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="px-5 py-2 bg-rose-900/30 text-rose-400 text-sm rounded-3xl">Capítulo 3</span>
+                <h2 class="title-font text-5xl font-semibold mt-4">O que as pessoas reais falam</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Sr. Palhano -->
+                <div class="bg-zinc-800 rounded-3xl p-8">
+                    <div class="flex items-center gap-x-4 mb-6">
+                        <div class="w-14 h-14 bg-amber-300 rounded-2xl flex items-center justify-center text-3xl">👨🏻‍💼</div>
+                        <div>
+                            <p class="font-semibold">Sr. Palhano</p>
+                            <p class="text-emerald-400 text-sm">Pai do Victor</p>
+                        </div>
+                    </div>
+                    <p class="italic text-zinc-300">"Muitas vezes prefiro pagar à vista pra conseguir desconto. Planejo melhor minhas compras e sempre tento comparar preços antes de comprar qualquer coisa. A matemática ajuda demais nas decisões do dia a dia!"</p>
+                </div>
+
+                <!-- Sra. Hoffman -->
+                <div class="bg-zinc-800 rounded-3xl p-8">
+                    <div class="flex items-center gap-x-4 mb-6">
+                        <div class="w-14 h-14 bg-purple-300 rounded-2xl flex items-center justify-center text-3xl">👩🏻</div>
+                        <div>
+                            <p class="font-semibold">Sra. Hoffman</p>
+                            <p class="text-emerald-400 text-sm">Mãe do Luan</p>
+                        </div>
+                    </div>
+                    <p class="italic text-zinc-300">"Eu costumo pesquisar preços em diferentes lojas antes de comprar, pois pequenas diferenças podem economizar bastante dinheiro no final do mês. É impressionante como a matemática está em tudo!"</p>
+                </div>
+
+                <!-- Tio do Paim -->
+                <div class="bg-zinc-800 rounded-3xl p-8">
+                    <div class="flex items-center gap-x-4 mb-6">
+                        <div class="w-14 h-14 bg-cyan-300 rounded-2xl flex items-center justify-center text-3xl">🧔🏻</div>
+                        <div>
+                            <p class="font-semibold">Tio do Paim</p>
+                            <p class="text-emerald-400 text-sm">Tio do Kauã</p>
+                        </div>
+                    </div>
+                    <p class="italic text-zinc-300">"Gosto de guardar um pouco de dinheiro todo mês, porque acredito que pequenas quantias guardadas com o tempo podem virar um valor grande no futuro. A matemática mostra exatamente isso acontecendo!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULADOR -->
+    <section id="simulador" class="section py-24 bg-black">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid lg:grid-cols-5 gap-12">
+                <!-- Formulário -->
+                <div class="lg:col-span-2 bg-zinc-900 rounded-3xl p-10">
+                    <h2 class="title-font text-4xl font-semibold mb-2">Simulador de Investimento</h2>
+                    <p class="text-emerald-400 mb-8">Veja na prática como o dinheiro cresce todo mês (taxas a.m.)</p>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <label class="block text-sm text-zinc-400 mb-2">Valor inicial (R$)</label>
+                            <input id="valorInicial" type="number" value="1000" 
+                                   class="w-full bg-zinc-800 border border-zinc-700 focus:border-emerald-500 rounded-2xl px-6 py-5 text-3xl outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm text-zinc-400 mb-2">Taxa de juros mensal (%) <span class="text-xs text-emerald-400">(a.m.)</span></label>
+                            <input id="taxaMensal" type="number" step="0.01" value="1" 
+                                   class="w-full bg-zinc-800 border border-zinc-700 focus:border-emerald-500 rounded-2xl px-6 py-5 text-3xl outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm text-zinc-400 mb-2">Tempo (meses)</label>
+                            <input id="tempoMeses" type="number" value="12" 
+                                   class="w-full bg-zinc-800 border border-zinc-700 focus:border-emerald-500 rounded-2xl px-6 py-5 text-3xl outline-none">
+                        </div>
+
+                        <button onclick="calcularInvestimento()" 
+                                class="w-full bg-emerald-500 hover:bg-emerald-600 transition-all py-6 rounded-3xl text-black font-bold text-xl flex items-center justify-center gap-x-3">
+                            Calcular meu futuro 📈
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resultado -->
+                <div class="lg:col-span-3 bg-zinc-900 rounded-3xl p-10 flex flex-col">
+                    <div id="resultado" class="hidden">
+                        <div class="grid grid-cols-2 gap-6 mb-10">
+                            <div class="bg-black/60 rounded-3xl p-6">
+                                <p class="text-xs text-zinc-500">Valor inicial</p>
+                                <p id="resInicial" class="text-4xl font-semibold text-emerald-400">R$ 1.000,00</p>
+                            </div>
+                            <div class="bg-black/60 rounded-3xl p-6">
+                                <p class="text-xs text-zinc-500">Taxa mensal</p>
+                                <p id="resTaxa" class="text-4xl font-semibold text-emerald-400">1% a.m.</p>
+                            </div>
+                            <div class="bg-black/60 rounded-3xl p-6">
+                                <p class="text-xs text-zinc-500">Tempo escolhido</p>
+                                <p id="resTempo" class="text-4xl font-semibold">12 meses</p>
+                            </div>
+                            <div class="bg-black/60 rounded-3xl p-6">
+                                <p class="text-xs text-zinc-500">Valor final aproximado</p>
+                                <p id="resFinal" class="text-4xl font-semibold text-white">R$ 1.126,83</p>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico -->
+                        <div class="flex-1 bg-zinc-950 rounded-3xl p-4">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Estado inicial -->
+                    <div id="estadoInicial" class="flex-1 flex flex-col items-center justify-center text-center">
+                        <div class="text-7xl mb-6">📊</div>
+                        <p class="text-zinc-400 max-w-xs">Preencha os campos ao lado e clique em calcular para ver seu dinheiro crescer mês a mês!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section id="calculadora" class="section py-24 bg-zinc-900">
+        <div class="max-w-md mx-auto px-6">
+            <h2 class="title-font text-4xl font-semibold text-center mb-3">Calculadora Simples</h2>
+            <p class="text-center text-zinc-400 mb-10">Pra fazer contas rápidas do dia a dia com dinheiro</p>
+            
+            <div class="bg-zinc-950 rounded-3xl p-6 shadow-2xl border border-zinc-800">
+                <div id="calc-display" class="calculator-display bg-zinc-900 text-right text-5xl font-light p-8 rounded-2xl mb-6 h-20 flex items-center justify-end overflow-hidden">0</div>
+                
+                <div class="grid grid-cols-4 gap-3 text-2xl">
+                    <button onclick="calcAppend('7')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">7</button>
+                    <button onclick="calcAppend('8')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">8</button>
+                    <button onclick="calcAppend('9')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">9</button>
+                    <button onclick="calcOperation('/')" class="h-16 bg-emerald-600 hover:bg-emerald-500 rounded-2xl text-white">÷</button>
+                    
+                    <button onclick="calcAppend('4')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">4</button>
+                    <button onclick="calcAppend('5')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">5</button>
+                    <button onclick="calcAppend('6')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">6</button>
+                    <button onclick="calcOperation('*')" class="h-16 bg-emerald-600 hover:bg-emerald-500 rounded-2xl text-white">×</button>
+                    
+                    <button onclick="calcAppend('1')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">1</button>
+                    <button onclick="calcAppend('2')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">2</button>
+                    <button onclick="calcAppend('3')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">3</button>
+                    <button onclick="calcOperation('-')" class="h-16 bg-emerald-600 hover:bg-emerald-500 rounded-2xl text-white">−</button>
+                    
+                    <button onclick="calcAppend('0')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">0</button>
+                    <button onclick="calcAppend('.')" class="h-16 bg-zinc-800 hover:bg-zinc-700 rounded-2xl">.</button>
+                    <button onclick="calcEquals()" class="h-16 bg-emerald-500 hover:bg-emerald-400 text-black font-bold rounded-2xl">=</button>
+                    <button onclick="calcOperation('+')" class="h-16 bg-emerald-600 hover:bg-emerald-500 rounded-2xl text-white">+</button>
+                    
+                    <button onclick="calcClear()" class="col-span-2 h-16 bg-rose-600 hover:bg-rose-500 rounded-2xl text-white">Limpar</button>
+                    <button onclick="calcPercent()" class="h-16 bg-zinc-700 hover:bg-zinc-600 rounded-2xl text-emerald-400">%</button>
+                    <button onclick="calcDelete()" class="h-16 bg-zinc-700 hover:bg-zinc-600 rounded-2xl">⌫</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DINHEIRO NO FUTURO -->
+    <section id="futuro" class="section py-24 bg-zinc-950">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center mb-16">
+                <span class="px-5 py-2 bg-cyan-900/30 text-cyan-400 text-sm rounded-3xl">Capítulo 4</span>
+                <h2 class="title-font text-5xl font-semibold mt-4">O dinheiro do futuro já chegou</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-zinc-900 rounded-3xl p-10">
+                    <div class="text-5xl mb-6">📱</div>
+                    <h3 class="text-3xl font-semibold mb-3">Pagamentos por celular</h3>
+                    <p class="text-zinc-400">Pix, Apple Pay, Google Pay… o dinheiro sai da conta em segundos, sem precisar de agência ou cartão físico.</p>
+                </div>
+                
+                <div class="bg-zinc-900 rounded-3xl p-10">
+                    <div class="text-5xl mb-6">🏦</div>
+                    <h3 class="text-3xl font-semibold mb-3">Bancos digitais</h3>
+                    <p class="text-zinc-400">Nubank, PicPay, Mercado Pago… rendimento automático, tudo no celular e sem fila.</p>
+                </div>
+                
+                <div class="bg-zinc-900 rounded-3xl p-10">
+                    <div class="text-5xl mb-6">₿</div>
+                    <h3 class="text-3xl font-semibold mb-3">Bitcoin e criptomoedas</h3>
+                    <p class="text-zinc-400">Uma moeda que existe só na internet. Seu valor pode subir ou descer bastante, mas é o investimento mais famoso do futuro.</p>
+                </div>
+                
+                <div class="bg-zinc-900 rounded-3xl p-10">
+                    <div class="text-5xl mb-6">📈</div>
+                    <h3 class="text-3xl font-semibold mb-3">Outros investimentos</h3>
+                    <p class="text-zinc-400">Poupança, Tesouro Direto, CDBs… cada um com riscos diferentes, mas todos usam a mesma matemática de juros que você viu aqui.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURIOSIDADES -->
+    <section id="curiosidades" class="section py-24 bg-zinc-900">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="px-5 py-2 bg-violet-900/30 text-violet-400 text-sm rounded-3xl">Bônus divertido</span>
+                <h2 class="title-font text-5xl font-semibold mt-4">Curiosidades que você vai contar pros amigos</h2>
+            </div>
+
+            <div class="space-y-8">
+                <div class="bg-zinc-800 rounded-3xl p-8 flex gap-8">
+                    <div class="text-6xl">🧮</div>
+                    <div>
+                        <h3 class="text-3xl font-semibold mb-3">A Regra dos 72</h3>
+                        <p class="text-zinc-400 leading-relaxed">
+                            Quer saber rapidinho em quanto tempo seu dinheiro pode dobrar? <strong>Divida 72 pela taxa de juros mensal aproximada (%).</strong><br><br>
+                            Exemplo: 1% ao mês → 72 ÷ 1 = 72 meses (cerca de 6 anos). 
+                            Teste no simulador e veja se bate!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-zinc-800 rounded-3xl p-8">
+                        <h3 class="text-2xl font-semibold mb-4">A primeira nota de papel</h3>
+                        <p class="text-zinc-400">Os chineses criaram em 1024 d.C. porque carregar moedas de cobre pesava demais!</p>
+                    </div>
+                    <div class="bg-zinc-800 rounded-3xl p-8">
+                        <h3 class="text-2xl font-semibold mb-4">O primeiro caixa eletrônico</h3>
+                        <p class="text-zinc-400">Foi instalado em Londres em 1967. Hoje tem mais de 3 milhões no mundo!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FONTES -->
+    <section id="fontes" class="section py-24 bg-black">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 class="title-font text-4xl font-semibold mb-10">Fontes utilizadas</h2>
+            <div class="space-y-6 text-left max-w-md mx-auto">
+                <div class="flex gap-4 text-sm">
+                    <span class="text-emerald-400 font-mono">01</span>
+                    <div><a href="https://www.bcb.gov.br/" target="_blank" class="hover:text-emerald-400">Banco Central do Brasil – Educação Financeira</a></div>
+                </div>
+                <div class="flex gap-4 text-sm">
+                    <span class="text-emerald-400 font-mono">02</span>
+                    <div><a href="https://www.tesourodireto.com.br/" target="_blank" class="hover:text-emerald-400">Tesouro Direto – Simuladores oficiais</a></div>
+                </div>
+                <div class="flex gap-4 text-sm">
+                    <span class="text-emerald-400 font-mono">03</span>
+                    <div><a href="https://pt.wikipedia.org/wiki/Hist%C3%B3ria_do_dinheiro" target="_blank" class="hover:text-emerald-400">Wikipedia – História do dinheiro</a></div>
+                </div>
+                <div class="flex gap-4 text-sm">
+                    <span class="text-emerald-400 font-mono">04</span>
+                    <div>Khan Academy Brasil – Juros compostos e porcentagem</div>
+                </div>
+                <div class="flex gap-4 text-sm">
+                    <span class="text-emerald-400 font-mono">05</span>
+                    <div>Calculadora do Cidadão (Banco Central)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / DESPEDIDA -->
+    <footer class="bg-zinc-950 border-t border-zinc-800 py-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="text-6xl mb-8">👋</div>
+            
+            <p class="text-2xl leading-tight max-w-lg mx-auto">
+                Valeu por chegar até aqui! <span class="text-emerald-400">Esperamos que tenha curtido aprender com a gente.</span>
+            </p>
+            
+            <p class="mt-10 text-zinc-400">
+                Feito com muito carinho por<br>
+                <span class="text-white">Luan Hoffman, Victor Antony e Kauã Paim</span><br>
+                Turma 103 • Escola Assis Mariani • 2025
+            </p>
+
+            <div class="mt-12 text-sm text-zinc-500 max-w-xs mx-auto">
+                Se você gostou do site, compartilhe ou curta. Quem sabe um dia a gente faz uma parte 2.<br><br>
+                Se não gostou… aí é azar mesmo 😂
+            </div>
+
+            <div class="mt-8 text-xs text-zinc-600">
+                Se você não confiar nos cálculos que mostramos aqui, pode conferir usando a Calculadora do Cidadão.
+            </div>
+
+            <div class="mt-12 text-2xl text-rose-400">
+                E lembre-se: investir no tigrinho pode ser uma ótima forma… de ficar sem nada 🐯
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const hamburger = document.getElementById('hamburger')
+        const mobileMenu = document.getElementById('mobile-menu')
+        let menuOpen = false
+
+        function toggleMenu() {
+            menuOpen = !menuOpen
+            if (menuOpen) {
+                mobileMenu.classList.remove('hidden')
+                mobileMenu.classList.add('flex')
+                document.getElementById('hamburger-icon').innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6h12v12" />`
+            } else {
+                mobileMenu.classList.add('hidden')
+                mobileMenu.classList.remove('flex')
+                document.getElementById('hamburger-icon').innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />`
+            }
+        }
+        hamburger.addEventListener('click', toggleMenu)
+
+        function closeMenu() {
+            if (menuOpen) toggleMenu()
+        }
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault()
+                const target = document.querySelector(this.getAttribute('href'))
+                if (target) target.scrollIntoView({ behavior: 'smooth' })
+                if (window.innerWidth < 768) closeMenu()
+            })
+        })
+
+        // ===================== SIMULADOR =====================
+        let growthChart = null
+
+        function calcularInvestimento() {
+            const inicial = parseFloat(document.getElementById('valorInicial').value) || 0
+            const taxa = parseFloat(document.getElementById('taxaMensal').value) / 100 || 0
+            const meses = parseInt(document.getElementById('tempoMeses').value) || 1
+
+            if (inicial <= 0 || taxa <= 0 || meses <= 0) {
+                alert('Por favor, preencha valores positivos!')
+                return
+            }
+
+            const final = inicial * Math.pow(1 + taxa, meses)
+            
+            // Atualiza os resultados
+            document.getElementById('resInicial').textContent = `R$ ${inicial.toLocaleString('pt-BR')}`
+            document.getElementById('resTaxa').textContent = `${(taxa*100).toFixed(2)}% a.m.`
+            document.getElementById('resTempo').textContent = `${meses} meses`
+            document.getElementById('resFinal').textContent = `R$ ${final.toFixed(2).replace('.', ',')}`
+            
+            document.getElementById('estadoInicial').classList.add('hidden')
+            document.getElementById('resultado').classList.remove('hidden')
+
+            // Dados do gráfico
+            const labels = []
+            const valores = []
+            for (let i = 0; i <= meses; i++) {
+                labels.push(i + 'm')
+                valores.push(inicial * Math.pow(1 + taxa, i))
+            }
+
+            const ctx = document.getElementById('growthChart')
+            
+            if (growthChart) {
+                growthChart.data.labels = labels
+                growthChart.data.datasets[0].data = valores
+                growthChart.update()
+            } else {
+                growthChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Seu dinheiro (R$)',
+                            data: valores,
+                            borderColor: '#22c55e',
+                            backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                            tension: 0.3,
+                            borderWidth: 4,
+                            pointRadius: 0,
+                            pointHoverRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { grid: { color: '#27272a' }, ticks: { color: '#64748b' } },
+                            x: { grid: { color: '#27272a' }, ticks: { color: '#64748b' } }
+                        }
+                    }
+                })
+            }
+        }
+
+        // ===================== CALCULADORA =====================
+        let calcDisplay = document.getElementById('calc-display')
+        let currentInput = '0'
+        let previousInput = ''
+        let operator = null
+        let shouldReset = false
+
+        function updateDisplay() {
+            calcDisplay.textContent = currentInput
+        }
+
+        function calcAppend(number) {
+            if (shouldReset) { currentInput = ''; shouldReset = false }
+            if (currentInput === '0' && number !== '.') currentInput = number
+            else currentInput += number
+            updateDisplay()
+        }
+
+        function calcOperation(op) {
+            if (operator !== null) calcEquals()
+            previousInput = currentInput
+            operator = op
+            shouldReset = true
+        }
+
+        function calcEquals() {
+            if (operator === null) return
+            let result
+            const prev = parseFloat(previousInput)
+            const current = parseFloat(currentInput)
+            switch (operator) {
+                case '+': result = prev + current; break
+                case '-': result = prev - current; break
+                case '*': result = prev * current; break
+                case '/': result = prev / current; break
+            }
+            currentInput = result.toString()
+            operator = null
+            shouldReset = true
+            updateDisplay()
+        }
+
+        function calcClear() {
+            currentInput = '0'
+            previousInput = ''
+            operator = null
+            updateDisplay()
+        }
+
+        function calcDelete() {
+            currentInput = currentInput.length <= 1 ? '0' : currentInput.slice(0, -1)
+            updateDisplay()
+        }
+
+        function calcPercent() {
+            currentInput = (parseFloat(currentInput) / 100).toString()
+            updateDisplay()
+        }
+
+        updateDisplay()
+
+        console.log('%c✅ Site educacional carregado com sucesso! 💰', 'color:#22c55e; font-family:monospace')
+    </script>
+</body>
+</html>
